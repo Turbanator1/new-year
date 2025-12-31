@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2025!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --red: #D62828;
+            --green: #2E8B57;
+            --blue: #1E3A8A;
+            --dark: #0A0A2A;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #0A0A2A, #1A1A4A);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .year {
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--gold), var(--silver));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 10px 0;
+            letter-spacing: 5px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Countdown Styles */
+        .countdown-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .countdown-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--gold);
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px 15px;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            color: #ccc;
+        }
+        
+        /* Message Section */
+        .message-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 50px 0;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .message-title {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #ccc;
+            border-left: 3px solid var(--gold);
+            padding-left: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        /* Celebration Elements */
+        .celebration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: var(--gold);
+            top: -20px;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .creator-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .creator-name {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .created-by {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .social-handles {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .social-handle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .social-handle i {
+            color: var(--gold);
+            width: 20px;
+        }
+        
+        .handle-name {
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .year {
+                font-size: 3.5rem;
+            }
+            
+            .countdown-box {
+                min-width: 90px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+            
+            .message-section {
+                padding: 25px;
+            }
+            
+            .social-handles {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .year {
+                font-size: 2.8rem;
+            }
+            
+            .countdown-container {
+                gap: 10px;
+            }
+            
+            .countdown-box {
+                min-width: 70px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+            
+            .creator-info {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Celebration elements (confetti, fireworks) -->
+    <div class="celebration" id="celebration"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">New Year Celebration</div>
+            <h1 class="year">2025</h1>
+            <p class="tagline">A fresh start begins with new hopes, new dreams, and new beginnings. Let's welcome the New Year with joy and enthusiasm!</p>
+        </header>
+        
+        <section class="countdown-section">
+            <h2 class="countdown-title">Countdown to New Year</h2>
+            <div class="countdown-container">
+                <div class="countdown-box">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            <p id="countdown-message">The countdown is on! Get ready to celebrate!</p>
+        </section>
+        
+        <section class="message-section">
+            <h2 class="message-title">Happy New Year!</h2>
+            <p class="message">As we bid farewell to the old year and welcome the new, let's embrace the opportunities and challenges that come our way. May this New Year bring you happiness, success, and prosperity in all your endeavors.</p>
+            
+            <div class="quote">
+                "Cheers to a new year and another chance for us to get it right." — Oprah Winfrey
+            </div>
+            
+            <p class="message">Let's make 2025 a year to remember! Set your goals, follow your dreams, and create beautiful memories along the way.</p>
+        </section>
+        
+        <footer>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <!-- Creator Info Section -->
+            <div class="creator-info">
+                <div class="created-by">Created by</div>
+                <div class="creator-name">HARPREET SINGH</div>
+                <div class="social-handles">
+                    <div class="social-handle">
+                        <i class="fab fa-snapchat-ghost"></i>
+                        <span class="handle-name">Snapchat: @me_tubanator</span>
+                    </div>
+                    <div class="social-handle">
+                        <i class="fab fa-instagram"></i>
+                        <span class="handle-name">Instagram: @me_tubanator</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="copyright">&copy; 2025 New Year Celebration. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown to New Year 2025
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const newYear = new Date(`January 1, ${currentYear + 1} 00:00:00`);
+            const diff = newYear - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // Update message based on countdown
+            const countdownMessage = document.getElementById('countdown-message');
+            if (days > 30) {
+                countdownMessage.textContent = "The countdown is on! Get ready to celebrate!";
+            } else if (days > 7) {
+                countdownMessage.textContent = "It's getting closer! Prepare for the celebration!";
+            } else if (days > 1) {
+                countdownMessage.textContent = "Almost there! Final preparations underway!";
+            } else if (days === 1) {
+                countdownMessage.textContent = "Just one more day! Get your party hats ready!";
+            } else if (days === 0 && hours > 1) {
+                countdownMessage.textContent = "Only a few hours left! The excitement is building!";
+            } else if (days === 0 && hours <= 1) {
+                countdownMessage.textContent = "The moment is almost here! Get ready to celebrate!";
+            }
+        }
+        
+        // Create celebration effects (confetti and fireworks)
+        function createCelebration() {
+            const celebration = document.getElementById('celebration');
+            const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FF8E53', '#9D50BB'];
+            
+            // Create confetti
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.animation = `fall ${Math.random() * 5 + 3}s linear infinite`;
+                celebration.appendChild(confetti);
+                
+                // Add animation for falling
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fall {
+                        0% { top: -20px; transform: rotate(0deg); }
+                        100% { top: 100vh; transform: rotate(${Math.random() * 360}deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // Create fireworks
+            for (let i = 0; i < 50; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 100 + 'vh';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.boxShadow = `0 0 10px 2px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                firework.style.animation = `pulse ${Math.random() * 2 + 1}s alternate infinite`;
+                celebration.appendChild(firework);
+                
+                // Add pulsing animation
+                const style2 = document.createElement('style');
+                style2.textContent = `
+                    @keyframes pulse {
+                        0% { transform: scale(1); opacity: 0.7; }
+                        100% { transform: scale(${Math.random() * 2 + 1}); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style2);
+            }
+        }
+        
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start countdown
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Create celebration effects
+            createCelebration();
+            
+            // Add some interactive effects
+            const yearElement = document.querySelector('.year');
+            yearElement.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.1)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            yearElement.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            // Add click effect to countdown boxes
+            const countdownBoxes = document.querySelectorAll('.countdown-box');
+            countdownBoxes.forEach(box => {
+                box.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+            
+            // Add click effect to creator info to copy handle
+            const creatorInfo = document.querySelector('.creator-info');
+            creatorInfo.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+                
+                // Copy username to clipboard
+                const username = "me_tubanator";
+                navigator.clipboard.writeText(username).then(() => {
+                    // Show copied message
+                    const copyMsg = document.createElement('div');
+                    copyMsg.textContent = 'Username copied to clipboard!';
+                    copyMsg.style.position = 'fixed';
+                    copyMsg.style.top = '50%';
+                    copyMsg.style.left = '50%';
+                    copyMsg.style.transform = 'translate(-50%, -50%)';
+                    copyMsg.style.background = 'rgba(255, 215, 0, 0.9)';
+                    copyMsg.style.color = 'white';
+                    copyMsg.style.padding = '15px 30px';
+                    copyMsg.style.borderRadius = '10px';
+                    copyMsg.style.zIndex = '1000';
+                    copyMsg.style.fontFamily = "'Poppins', sans-serif";
+                    copyMsg.style.fontSize = '1rem';
+                    copyMsg.style.boxShadow = '0 0 20px rgba(255, 215, 0, 0.5)';
+                    
+                    document.body.appendChild(copyMsg);
+                    
+                    setTimeout(() => {
+                        copyMsg.remove();
+                    }, 1500);
+                });
+            });
+            
+            // Add animation to "Created by" text
+            const createdByText = document.querySelector('.created-by');
+            createdByText.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.color = '#FFEC8B';
+            });
+            
+            createdByText.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+                this.style.color = 'var(--gold)';
+            });
+        });
+    </script>
+</body>
+</html>
